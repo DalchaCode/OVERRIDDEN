@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://b33xid45ni6pb"]
+
+[ext_resource type="Script" uid="uid://m21rsf7p00ec" path="res://Scripts/door.gd" id="1_c5cab"]
+[ext_resource type="Texture2D" uid="uid://b46rfjl0aqvjd" path="res://Assets/Door_Spritesheet.png" id="2_obau8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppseb"]
+atlas = ExtResource("2_obau8")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6o21"]
+atlas = ExtResource("2_obau8")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tf1mp"]
+atlas = ExtResource("2_obau8")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghfw5"]
+atlas = ExtResource("2_obau8")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xk5ei"]
+atlas = ExtResource("2_obau8")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ff3j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppseb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6o21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tf1mp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghfw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xk5ei")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uvmb6"]
+size = Vector2(56, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0e35"]
+size = Vector2(20, 48)
+
+[node name="Door" type="Area2D" unique_id=246769617]
+script = ExtResource("1_c5cab")
+
+[node name="Door_sprite" type="AnimatedSprite2D" parent="." unique_id=1258803184]
+sprite_frames = SubResource("SpriteFrames_8ff3j")
+animation = &"open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1604293429]
+position = Vector2(-4, -8)
+shape = SubResource("RectangleShape2D_uvmb6")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=838633313]
+position = Vector2(-22, -8)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=167599374]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1208633468]
+position = Vector2(-22, -8)
+shape = SubResource("RectangleShape2D_p0e35")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cjg8be4fi5cky"]
+
+[ext_resource type="Script" uid="uid://bw76gs8lufdoa" path="res://Scripts/over_ride.gd" id="1_q2pqw"]
+[ext_resource type="Texture2D" uid="uid://k3qrra1qiswk" path="res://Assets/Overdrive_Knob_Spritesheet.png" id="2_c276c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aklc1"]
+atlas = ExtResource("2_c276c")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvtpd"]
+atlas = ExtResource("2_c276c")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qoi2u"]
+atlas = ExtResource("2_c276c")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27ml5"]
+atlas = ExtResource("2_c276c")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgoog"]
+atlas = ExtResource("2_c276c")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0jjt"]
+atlas = ExtResource("2_c276c")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ax366"]
+atlas = ExtResource("2_c276c")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gkbh"]
+atlas = ExtResource("2_c276c")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kleah"]
+atlas = ExtResource("2_c276c")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6bqs"]
+atlas = ExtResource("2_c276c")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3uyr"]
+atlas = ExtResource("2_c276c")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vyj2x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aklc1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvtpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qoi2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27ml5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgoog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0jjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ax366")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gkbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kleah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6bqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3uyr")
+}],
+"loop": 0,
+"name": &"Turn",
+"speed": 10.0
+}]
+
+[node name="OverRide" type="CanvasLayer" unique_id=966526381]
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 0, 0)
+script = ExtResource("1_q2pqw")
+
+[node name="OverRide_sprite" type="AnimatedSprite2D" parent="." unique_id=1005626683]
+position = Vector2(32, 32)
+sprite_frames = SubResource("SpriteFrames_vyj2x")
+animation = &"Turn"
+frame = 10
+frame_progress = 1.0

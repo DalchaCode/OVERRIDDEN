@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://oy67rn0cumj3"]
+
+[ext_resource type="Script" uid="uid://ek06d65x3iuq" path="res://Scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://c5jx8djbskybq" path="res://Assets/Cuby_Idle.png" id="2_cvnsp"]
+[ext_resource type="AudioStream" uid="uid://c2isdxfc3laag" path="res://Music/Cubymovingsfx.wav" id="3_6t5aa"]
+
+[sub_resource type="Gradient" id="Gradient_cvnsp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vgqql"]
+gradient = SubResource("Gradient_cvnsp")
+
+[sub_resource type="Curve" id="Curve_6t5aa"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5194805, 0.7191012), -1.7303375, -1.7303375, 0, 0, Vector2(0.7922078, 0.033707857), 0.48665714, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_x3wgy"]
+curve = SubResource("Curve_6t5aa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cvnsp"]
+particle_flag_disable_z = true
+angle_min = -79.99999
+angle_max = 80.000015
+direction = Vector3(10, 0, 0)
+spread = 180.0
+initial_velocity_max = 26.05
+gravity = Vector3(0, -30, 0)
+scale_min = 3.0
+scale_max = 10.0
+scale_curve = SubResource("CurveTexture_x3wgy")
+color_ramp = SubResource("GradientTexture1D_vgqql")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
+atlas = ExtResource("2_cvnsp")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fkybt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t5aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkybt")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3wgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3smsa")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
+size = Vector2(20, 22)
+
+[node name="Player" type="CharacterBody2D" unique_id=1544054647]
+z_index = 3
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_onrkg")
+
+[node name="Move_Particle" type="GPUParticles2D" parent="." unique_id=1806104517]
+position = Vector2(0, 10)
+emitting = false
+amount = 3
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_cvnsp")
+
+[node name="Player_Sprite" type="AnimatedSprite2D" parent="." unique_id=233489146]
+sprite_frames = SubResource("SpriteFrames_fkybt")
+animation = &"down"
+frame_progress = 0.9005503
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1276955746]
+shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="detect" type="RayCast2D" parent="." unique_id=752437792]
+target_position = Vector2(32, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=1967767819]
+wait_time = 0.3
+one_shot = true
+
+[node name="Move_Sfx" type="AudioStreamPlayer2D" parent="." unique_id=1955348323]
+stream = ExtResource("3_6t5aa")
+bus = &"Sfx"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

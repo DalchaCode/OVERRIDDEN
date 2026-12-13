@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://btsj0f4g18akk"]
+
+[ext_resource type="Script" uid="uid://cnm4udaivsoa" path="res://Scripts/end_screen.gd" id="1_gdxnu"]
+[ext_resource type="Shader" uid="uid://rmsu6w2s0h06" path="res://main_menu.gdshader" id="2_8yanq"]
+[ext_resource type="Texture2D" uid="uid://c8defdt1pnfyb" path="res://Assets/Space_Background.png" id="3_fi2y0"]
+[ext_resource type="FontFile" uid="uid://dck6wc0arwphr" path="res://Fonts/PixelifySans-VariableFont_wght.ttf" id="4_em7vc"]
+[ext_resource type="AudioStream" uid="uid://sw4es5hxoijf" path="res://Music/onUIpressed.wav" id="5_fi2y0"]
+[ext_resource type="AudioStream" uid="uid://cwcv8f1uh0mkw" path="res://Music/UI.wav" id="6_em7vc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4suit"]
+shader = ExtResource("2_8yanq")
+shader_parameter/distortion_strength = 0.012
+shader_parameter/movement_speed = 1.5
+shader_parameter/noise_scale = 3.0
+
+[sub_resource type="Animation" id="Animation_wqrt5"]
+resource_name = "Credits"
+length = 30.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 368), Vector2(0, -750)]
+}
+
+[sub_resource type="Animation" id="Animation_p36t0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0009999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 182)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xhupi"]
+_data = {
+&"Credits": SubResource("Animation_wqrt5"),
+&"RESET": SubResource("Animation_p36t0")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gdxnu"]
+shader = ExtResource("2_8yanq")
+shader_parameter/distortion_strength = 0.012
+shader_parameter/movement_speed = 1.5
+shader_parameter/noise_scale = 3.0
+
+[node name="End_Screen" type="CanvasLayer" unique_id=900335609]
+script = ExtResource("1_gdxnu")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1244334770]
+z_index = -7
+material = SubResource("ShaderMaterial_4suit")
+offset_right = 1027.0
+offset_bottom = 577.0
+texture = ExtResource("3_fi2y0")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=507662170]
+offset_right = 1028.0
+offset_bottom = 753.0
+theme_override_fonts/font = ExtResource("4_em7vc")
+theme_override_font_sizes/font_size = 20
+text = "That was our game hope you enjoyed.
+This project has probably been the funest one to make and 
+I hope everyone can enjoy the experience.
+We tried our best to get as much gameplay and mechanics as we could 
+even though it was exam week for us.
+All that aside major credit to everyone who helped
+and supported us.
+
+PLAYTESTERS:
+Noober
+Uillsimi
+Era
+Mina
+Glizzy
+
+Developers:
+Daniel
+Kenn
+Yuko
+
+
+Inspiration:
+Circuit Breaker 
+
+Credit:
+Joey_Bland for shaders
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1306163554]
+libraries/ = SubResource("AnimationLibrary_xhupi")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1346679168]
+z_index = -7
+material = SubResource("ShaderMaterial_gdxnu")
+offset_right = 1027.0
+offset_bottom = 577.0
+texture = ExtResource("3_fi2y0")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Menu" type="Button" parent="." unique_id=1458208583]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -165.0
+offset_top = -64.0
+offset_right = -10.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_em7vc")
+text = "Menu
+"
+
+[node name="Click_Sfx" type="AudioStreamPlayer2D" parent="." unique_id=436497267]
+stream = ExtResource("5_fi2y0")
+bus = &"Sfx"
+
+[node name="Hover_Sfx" type="AudioStreamPlayer2D" parent="." unique_id=1537209539]
+stream = ExtResource("6_em7vc")
+bus = &"Sfx"
+
+[connection signal="mouse_entered" from="Menu" to="." method="_on_menu_mouse_entered"]
+[connection signal="pressed" from="Menu" to="." method="_on_menu_pressed"]

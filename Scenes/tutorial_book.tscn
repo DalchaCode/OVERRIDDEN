@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://iuxux8cack4n"]
+
+[ext_resource type="Script" uid="uid://dshw804ro0nyf" path="res://Scripts/tutorial_book.gd" id="1_a6s8m"]
+[ext_resource type="Texture2D" uid="uid://b3nx5o5ewmh8j" path="res://Assets/BOOK.png" id="2_g14lu"]
+[ext_resource type="FontFile" uid="uid://dck6wc0arwphr" path="res://Fonts/PixelifySans-VariableFont_wght.ttf" id="3_sfoet"]
+[ext_resource type="Texture2D" uid="uid://b7wjpmte1rp2k" path="res://Assets/Back_Arrow.png" id="4_ecwrj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkvoi"]
+atlas = ExtResource("4_ecwrj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f62m6"]
+atlas = ExtResource("4_ecwrj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l6m7h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wkvoi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f62m6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vj702"]
+size = Vector2(31, 37)
+
+[node name="Tutorial_Book" type="CanvasLayer" unique_id=1494085625]
+process_mode = 3
+layer = 4
+script = ExtResource("1_a6s8m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1975968198]
+process_mode = 3
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5764706)
+metadata/_edit_use_anchors_ = true
+
+[node name="Page" type="Sprite2D" parent="." unique_id=1745324719]
+process_mode = 3
+self_modulate = Color(0.728822, 0.728822, 0.728822, 1)
+z_index = 1
+position = Vector2(507, 305)
+scale = Vector2(7, 7)
+texture = ExtResource("2_g14lu")
+
+[node name="Page_Count" type="Label" parent="." unique_id=767835556]
+process_mode = 3
+z_index = 1
+offset_left = 539.0
+offset_top = 164.0
+offset_right = 650.0
+offset_bottom = 187.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_sfoet")
+text = "Page 1 out of 1"
+metadata/_edit_use_anchors_ = true
+
+[node name="Information" type="Label" parent="." unique_id=2032751984]
+process_mode = 3
+z_index = 1
+offset_left = 382.0
+offset_top = 188.0
+offset_right = 673.0
+offset_bottom = 464.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_sfoet")
+theme_override_font_sizes/font_size = 13
+text = "--------- Welcome to OVERRIDEN ----------
+1. To pass the level you need to pass 
+through the door
+2. To open the doors you need to push
+every button in the room.
+3. You have a special abitlity which 
+allowys you to overide certain 
+objects.
+4. When you get close to a object and
+that object highlights itself you can
+override it by pressing E.
+5. You can hold down R to restart the level.
+6. You can press arrow keys to navigate
+UI in game and in main menu wasd works
+just fine."
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=898340242]
+process_mode = 3
+z_index = 1
+
+[node name="Arrow" type="AnimatedSprite2D" parent="Area2D" unique_id=1539919428]
+process_mode = 3
+z_index = 1
+position = Vector2(646, 449)
+sprite_frames = SubResource("SpriteFrames_l6m7h")
+frame = 1
+frame_progress = 0.88089603
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2073696563]
+process_mode = 3
+z_index = 1
+position = Vector2(646.5, 447.5)
+shape = SubResource("RectangleShape2D_vj702")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

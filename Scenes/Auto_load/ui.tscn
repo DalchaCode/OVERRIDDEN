@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ckewfy304ojdw"]
+
+[ext_resource type="FontFile" uid="uid://dck6wc0arwphr" path="res://Fonts/PixelifySans-VariableFont_wght.ttf" id="1_0g8hx"]
+[ext_resource type="Script" uid="uid://cv4our1lym2m0" path="res://Scripts/Autoload/ui.gd" id="1_w1isi"]
+
+[node name="UI" type="CanvasLayer" unique_id=549926317]
+script = ExtResource("1_w1isi")
+
+[node name="OverRide" type="Label" parent="." unique_id=1719800177]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -91.5
+offset_right = 91.5
+offset_bottom = 25.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_0g8hx")
+theme_override_font_sizes/font_size = 20
+text = "OverRides left: 3/3"
+
+[node name="Level" type="Label" parent="." unique_id=911508742]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.5
+offset_top = 29.0
+offset_right = 35.5
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_0g8hx")
+theme_override_font_sizes/font_size = 20
+text = "Level : 1"

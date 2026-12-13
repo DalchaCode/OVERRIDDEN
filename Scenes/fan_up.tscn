@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://bbvv8n5gc8hk1"]
+
+[ext_resource type="Script" uid="uid://d0uop4s6i1rq" path="res://Scripts/fan.gd" id="1_ibawq"]
+[ext_resource type="Texture2D" uid="uid://75cgkpvyqwxx" path="res://Assets/ventilator-export.png" id="2_ibawq"]
+[ext_resource type="AudioStream" uid="uid://cm4deq4smt8kx" path="res://Music/Fan.wav" id="3_hrvjw"]
+
+[sub_resource type="Gradient" id="Gradient_ibawq"]
+offsets = PackedFloat32Array(0, 0.640625, 1)
+colors = PackedColorArray(0.654902, 0.19215687, 0.4117647, 1, 0.1254902, 0.078431375, 0.2, 1, 0.1254902, 0.078431375, 0.2, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hrvjw"]
+gradient = SubResource("Gradient_ibawq")
+
+[sub_resource type="Curve" id="Curve_4uyif"]
+_limits = [0.0, 10.0, 0.0, 2.0]
+_data = [Vector2(0, 5.5056186), 0.0, 0.0, 0, 0, Vector2(2, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_e7vv6"]
+curve = SubResource("Curve_4uyif")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dikww"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 10, 1)
+spread = 0.0
+initial_velocity_min = 36.46
+initial_velocity_max = 176.01999
+gravity = Vector3(0, -100, 0)
+scale_curve = SubResource("CurveTexture_e7vv6")
+color_ramp = SubResource("GradientTexture1D_hrvjw")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rbhc"]
+atlas = ExtResource("2_ibawq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxrvk"]
+atlas = ExtResource("2_ibawq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34pxs"]
+atlas = ExtResource("2_ibawq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hvpm"]
+atlas = ExtResource("2_ibawq")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hrvjw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rbhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxrvk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34pxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hvpm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 40.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibawq"]
+size = Vector2(85.5, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nfiji"]
+size = Vector2(582, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d27k1"]
+size = Vector2(19, 34)
+
+[node name="Fan_up" type="Node2D" unique_id=1817147444]
+position = Vector2(-11, 8)
+rotation = -1.5707964
+script = ExtResource("1_ibawq")
+facing = 2
+
+[node name="hover" type="Polygon2D" parent="." unique_id=46683319]
+polygon = PackedVector2Array(-9.536743e-07, -4, -9.536743e-07, -5, 0.99999905, -5, 0.99999905, -6, 0.99999905, -7, 1.999999, -7, 1.999999, -8, 2.999999, -8, 2.999999, -9, 3.999999, -9, 3.999999, -10, 5.999999, -10, 5.999999, -11, 14.999999, -11, 14.999999, -10, 15.999999, -10, 17, -10, 17, -9, 18, -9, 18, -8, 19, -8, 19, -7, 20, -7, 20, -6, 20, -5.000001, 21, -5.000001, 21, -4.000001, 21, -2.000001, 22, -2.000001, 22, -1.000001, 22, 6.9999995, 22, 7.9999995, 21, 7.9999995, 21, 10.999999, 20, 11, 20, 13, 19, 13, 19, 14, 18, 14, 18, 15, 17, 15, 17, 16, 15, 16, 15, 17, 8, 17, 6, 17, 6, 16, 4.0000005, 16, 4, 15, 3, 15, 3, 14, 2, 14, 2, 13, 1, 13, 1, 11, 0, 11, 0, 8, -1, 8, -1.000001, -1, -1.000001, -2, -9.536743e-07, -2, -9.536743e-07, -2)
+
+[node name="Wind" type="GPUParticles2D" parent="." unique_id=1972580038]
+position = Vector2(13, 4.999999)
+amount = 100
+process_material = SubResource("ParticleProcessMaterial_dikww")
+
+[node name="Fan_Sprite" type="AnimatedSprite2D" parent="." unique_id=410309302]
+position = Vector2(16, 3.9999995)
+sprite_frames = SubResource("SpriteFrames_hrvjw")
+frame_progress = 0.91911703
+
+[node name="Detect" type="Area2D" parent="." unique_id=1997754650]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Detect" unique_id=2011939431]
+position = Vector2(19, 4.7500014)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ibawq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detect" unique_id=1115929096]
+position = Vector2(19.5, 1)
+shape = SubResource("RectangleShape2D_ibawq")
+
+[node name="Push" type="Area2D" parent="." unique_id=1581975349]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Push" unique_id=709971693]
+position = Vector2(304, 6)
+shape = SubResource("RectangleShape2D_nfiji")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1785047699]
+
+[node name="Hitbox" type="CollisionShape2D" parent="StaticBody2D" unique_id=1427084656]
+position = Vector2(9.5, 3)
+shape = SubResource("RectangleShape2D_d27k1")
+
+[node name="Wind_Sfx" type="AudioStreamPlayer2D" parent="." unique_id=1689343326]
+stream = ExtResource("3_hrvjw")
+bus = &"Sfx"
+
+[connection signal="body_entered" from="Detect" to="." method="_on_detect_body_entered"]
+[connection signal="body_exited" from="Detect" to="." method="_on_detect_body_exited"]
+[connection signal="area_entered" from="Push" to="." method="_on_push_area_entered"]
+[connection signal="area_exited" from="Push" to="." method="_on_push_area_exited"]
+[connection signal="body_entered" from="Push" to="." method="_on_push_body_entered"]
+[connection signal="body_exited" from="Push" to="." method="_on_push_body_exited"]

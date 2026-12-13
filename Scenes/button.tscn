@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://d20xlomgstf6d"]
+
+[ext_resource type="Script" uid="uid://i82van2buas" path="res://Scripts/button.gd" id="1_0kpiu"]
+[ext_resource type="Texture2D" uid="uid://dt5qhvvo34vbv" path="res://Assets/buttonred-sheet .png" id="2_0kpiu"]
+[ext_resource type="AudioStream" uid="uid://ctq7wvlujb00a" path="res://Music/onbuttonpress.wav" id="3_smycg"]
+[ext_resource type="AudioStream" uid="uid://d4u457lu71yb" path="res://Music/Pressure plate.wav" id="4_iju5o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smycg"]
+atlas = ExtResource("2_0kpiu")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iju5o"]
+atlas = ExtResource("2_0kpiu")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edukx"]
+atlas = ExtResource("2_0kpiu")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svtet"]
+atlas = ExtResource("2_0kpiu")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrk2b"]
+atlas = ExtResource("2_0kpiu")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4mwi"]
+atlas = ExtResource("2_0kpiu")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iju5o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smycg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iju5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edukx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svtet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrk2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4mwi")
+}],
+"loop": 0,
+"name": &"press",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edukx"]
+size = Vector2(28, 26)
+
+[node name="Button" type="Area2D" unique_id=1252444004]
+position = Vector2(8, 8)
+script = ExtResource("1_0kpiu")
+type = "Player"
+
+[node name="Button_sprite" type="AnimatedSprite2D" parent="." unique_id=885795811]
+sprite_frames = SubResource("SpriteFrames_iju5o")
+animation = &"press"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=409776226]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_edukx")
+
+[node name="Click_sfx" type="AudioStreamPlayer2D" parent="." unique_id=145740183]
+stream = ExtResource("3_smycg")
+bus = &"Sfx"
+
+[node name="Hold_click_sfx" type="AudioStreamPlayer2D" parent="." unique_id=1163390311]
+stream = ExtResource("4_iju5o")
+bus = &"Sfx"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

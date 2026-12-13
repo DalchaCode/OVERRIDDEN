@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://br3q66wh66g6n"]
+
+[ext_resource type="Script" uid="uid://b1k2cvvl1ae48" path="res://Scripts/box.gd" id="1_otl0d"]
+[ext_resource type="Texture2D" uid="uid://b4w3d2ob2hodr" path="res://Assets/Pixel_Art_Crate.png" id="2_com64"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ego7h"]
+atlas = ExtResource("2_com64")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2jyye"]
+atlas = ExtResource("2_com64")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6vpp"]
+atlas = ExtResource("2_com64")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7274"]
+atlas = ExtResource("2_com64")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pvdy"]
+atlas = ExtResource("2_com64")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7ilgn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ego7h")
+}],
+"loop": 1,
+"name": &"Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2jyye")
+}],
+"loop": 1,
+"name": &"Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6vpp")
+}],
+"loop": 1,
+"name": &"Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7274")
+}],
+"loop": 1,
+"name": &"Stop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4pvdy")
+}],
+"loop": 1,
+"name": &"Up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6vpp"]
+size = Vector2(28.000008, 28.000008)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7274"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_otl0d"]
+size = Vector2(72, 2)
+
+[node name="Box_Stop" type="StaticBody2D" unique_id=1698326109]
+z_index = 3
+position = Vector2(8, 8)
+script = ExtResource("1_otl0d")
+type = "Stop"
+
+[node name="Highlight" type="Polygon2D" parent="." unique_id=2129426472]
+polygon = PackedVector2Array(16, 13, 16, 14, 15, 14, 15, 15, 14, 15, 14, 16, -14, 16, -14, 15, -15, 15, -15, 14, -16, 14, -16, -14, -15, -14, -15, -15, -14, -15, -14, -16, 14, -16, 14, -15, 15, -15, 15, -14, 16, -14)
+
+[node name="Box_sprite" type="AnimatedSprite2D" parent="." unique_id=1464948370]
+sprite_frames = SubResource("SpriteFrames_7ilgn")
+animation = &"Stop"
+
+[node name="HitBox" type="CollisionShape2D" parent="." unique_id=435699128]
+visible = false
+position = Vector2(-4.7683716e-07, 1.1920929e-07)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_y6vpp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1169358826]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1641305532]
+shape = SubResource("RectangleShape2D_y7274")
+
+[node name="Detect" type="RayCast2D" parent="." unique_id=1526317820]
+target_position = Vector2(32, 0)
+
+[node name="Detect_Player" type="Area2D" parent="." unique_id=1457711480]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detect_Player" unique_id=895006799]
+shape = SubResource("RectangleShape2D_otl0d")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Detect_Player" unique_id=408520920]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_otl0d")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Detect_Player" to="." method="_on_detect_player_body_entered"]
+[connection signal="body_exited" from="Detect_Player" to="." method="_on_detect_player_body_exited"]

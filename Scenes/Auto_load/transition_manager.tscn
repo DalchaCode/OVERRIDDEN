@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dvbf8xay2h1uu"]
+
+[ext_resource type="Script" uid="uid://c0vcogelhw410" path="res://Scripts/Autoload/TransitionManager.gd" id="1_teguy"]
+[ext_resource type="Shader" uid="uid://d1dr4ff2u2ul7" path="res://transition.gdshader" id="2_vdia8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lojvt"]
+shader = ExtResource("2_vdia8")
+shader_parameter/progress = 0.0
+shader_parameter/speed = 0.1
+shader_parameter/pixelation = Vector2(2, 2)
+shader_parameter/zoom = 2.0
+shader_parameter/background_threshold = 0.0
+shader_parameter/color_threshold = 0.24
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/seed = 0.0
+
+[node name="Transition_Manager" type="Control" unique_id=2109718936]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_teguy")
+_persistent_foreground_scene = null
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=520955114]
+material = SubResource("ShaderMaterial_lojvt")
+layout_mode = 0
+offset_right = 1023.0
+offset_bottom = 578.0
